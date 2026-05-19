@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SN associates | Strategy · Risk · Technology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --red: #C8102E;
+      --red-dark: #9B0D23;
+      --red-light: #E8192F;
+      --red-pale: #FFF0F2;
+      --white: #FFFFFF;
+      --off-white: #F8F6F4;
+      --gray-100: #F2F0EE;
+      --gray-200: #E0DDDA;
+      --gray-400: #9A9692;
+      --gray-700: #3D3A38;
+      --black: #111110;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --nav-h: 68px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--black);
+      color: #aaa;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 24px;
+      padding: 0 48px;
+      height: 34px;
+    }
+
+    .topbar a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .topbar a:hover {
+      color: var(--white);
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-200);
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      padding: 0 48px;
+      gap: 40px;
+      transition: box-shadow 0.3s;
+    }
+
+    nav.scrolled {
+      box-shadow: 0 2px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--black);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-links>li {
+      position: relative;
+    }
+
+    .nav-links>li>a {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--gray-700);
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-links>li>a:hover,
+    .nav-links>li>a.active {
+      background: var(--red-pale);
+      color: var(--red);
+    }
+
+    .nav-links>li>a .chevron {
+      font-size: 10px;
+      opacity: 0.6;
+    }
+
+    /* dropdown */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-top: 3px solid var(--red);
+      border-radius: 0 0 8px 8px;
+      min-width: 220px;
+      padding: 8px 0;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10);
+      z-index: 999;
+    }
+
+    .nav-links>li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 9px 20px;
+      font-size: 13px;
+      color: var(--gray-700);
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .dropdown a:hover {
+      background: var(--red-pale);
+      color: var(--red);
+    }
+
+    .nav-cta {
+      background: var(--red);
+      color: var(--white) !important;
+      padding: 9px 22px !important;
+      border-radius: 4px !important;
+      font-weight: 500 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--red-dark) !important;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - var(--nav-h) - 34px);
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0D0C0C 0%, #1A0608 50%, #2A0A10 100%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(200, 16, 46, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200, 16, 46, 0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-accent {
+      position: absolute;
+      right: -120px;
+      top: -120px;
+      width: 700px;
+      height: 700px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200, 16, 46, 0.18) 0%, transparent 70%);
+    }
+
+    .hero-experience {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 72px;
+      color: rgba(255, 255, 255, 0.2);
+      font-weight: bold;
+      animation: fadeIn 3s ease-in-out;
+      z-index: 0;
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 80px;
+      width: 100%;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red-light);
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.5vw, 64px);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.12;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      color: var(--red-light);
+      font-style: normal;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 28px 24px;
+      transition: background 0.2s;
+    }
+
+    .stat-card:hover {
+      background: rgba(200, 16, 46, 0.08);
+      border-color: rgba(200, 16, 46, 0.25);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .stat-num span {
+      color: var(--red-light);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.5);
+      line-height: 1.5;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--red);
+      overflow: hidden;
+      padding: 14px 0;
+      display: flex;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 0;
+      animation: marquee 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 32px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .marquee-item::after {
+      content: '✦';
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+      padding: 100px 48px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gray-400);
+      line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--off-white);
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 40px;
+      margin-bottom: 60px;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .service-card {
+      background: var(--white);
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.25s;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      background: var(--red-pale);
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--red-pale);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+      transition: background 0.25s;
+    }
+
+    .service-card:hover .service-icon {
+      background: rgba(200, 16, 46, 0.15);
+    }
+
+    .service-name {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: var(--gray-400);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .service-card ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .services-grid>.service-card:last-child {
+      grid-column: 2 / 3;
+      justify-self: stretch;
+    }
+
+    .service-card li {
+      font-size: 13.5px;
+      color: var(--gray-700);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--red);
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 0.2s, gap 0.2s;
+    }
+
+    .service-card:hover .service-arrow {
+      opacity: 1;
+      gap: 10px;
+    }
+
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .service-item h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 10px;
+    }
+
+    .service-item p {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .service-item ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .service-item li {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.6;
+      margin-bottom: 5px;
+    }
+
+    .service-details {
+      display: none;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--gray-200);
+    }
+
+    .service-card:hover .service-details,
+    .service-card.expanded .service-details {
+      display: block;
+    }
+
+    .service-details ul {
+      list-style: disc;
+      padding-left: 20px;
+      margin: 10px 0 0 0;
+    }
+
+    .service-details li {
+      font-size: 13px;
+      color: var(--gray-700);
+      line-height: 1.5;
+      margin-bottom: 5px;
+    }
+
+    .service-details p {
+      font-size: 13px;
+      color: var(--gray-700);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+
+    .local-presence {
+      background: var(--white);
+    }
+
+    .local-presence-header {
+      margin-bottom: 40px;
+    }
+
+    .local-presence-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .presence-card,
+    .review-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 12px;
+      padding: 32px;
+    }
+
+    .presence-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--red);
+    }
+
+    .presence-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin-bottom: 16px;
+    }
+
+    .presence-text,
+    .review-card p {
+      color: var(--gray-700);
+      line-height: 1.75;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .presence-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .presence-list li {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+
+    .presence-list li::before {
+      content: '•';
+      color: var(--red);
+      display: inline-block;
+      width: 12px;
+    }
+
+    .review-stars {
+      color: var(--red);
+      font-size: 16px;
+      margin-bottom: 18px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    .review-meta {
+      font-size: 12px;
+      color: var(--gray-400);
+      margin-bottom: 18px;
+    }
+
+    /* ── INDUSTRIES ── */
+    .industries {
+      background: var(--white);
+    }
+
+    .industries-header {
+      margin-bottom: 60px;
+    }
+
+    .industries-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .industry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 32px;
+      border-bottom: 1px solid var(--gray-200);
+      cursor: pointer;
+      transition: background 0.15s;
+      text-decoration: none;
+      color: var(--black);
+    }
+
+    .industry-row:last-child {
+      border-bottom: none;
+    }
+
+    .industry-row:hover {
+      background: var(--red-pale);
+    }
+
+    .industry-name {
+      font-size: 15px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .industry-detail {
+      font-size: 14px;
+      color: var(--gray-500);
+      line-height: 1.6;
+      max-width: 620px;
+    }
+
+    .industry-num {
+      font-size: 11px;
+      color: var(--gray-400);
+    }
+
+    .industry-chevron {
+      font-size: 14px;
+      color: var(--gray-400);
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .industry-row:hover .industry-chevron {
+      transform: translateX(4px);
+      color: var(--red);
+    }
+
+    /* ── INSIGHTS ── */
+    .insights {
+      background: var(--off-white);
+    }
+
+    .insights-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .insights-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .insight-card {
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--gray-200);
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: block;
+      color: var(--black);
+    }
+
+    .insight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.10);
+    }
+
+    .insight-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: var(--gray-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+
+    .insight-img.featured {
+      aspect-ratio: 4/3;
+    }
+
+    .insight-body {
+      padding: 24px;
+    }
+
+    .insight-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .insight-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--black);
+      margin-bottom: 8px;
+    }
+
+    .insight-card.featured .insight-title {
+      font-size: 20px;
+    }
+
+    .insight-date {
+      font-size: 12px;
+      color: var(--gray-400);
+    }
+
+    @media (max-width: 900px) {
+      .local-presence-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--gray-100);
+    }
+
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--gray-700);
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1px solid var(--gray-200);
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: var(--font-body);
+      color: var(--black);
+      background: var(--white);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--red);
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contact-block h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+
+    .contact-block p {
+      font-size: 14px;
+      color: var(--gray-700);
+      line-height: 1.7;
+    }
+
+    .contact-block a {
+      color: var(--gray-700);
+      text-decoration: none;
+    }
+
+    .contact-block a:hover {
+      color: var(--red);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 60px 48px 32px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 32px;
+    }
+
+    .footer-brand .nav-logo {
+      display: block;
+      margin-bottom: 16px;
+      text-decoration: none;
+    }
+
+    .footer-brand p {
+      font-size: 13px;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.45);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover {
+      color: var(--red-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 12px;
+    }
+
+    .footer-bottom a {
+      color: rgba(255, 255, 255, 0.35);
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── MOBILE ── */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--black);
+      margin: 5px 0;
+      transition: all 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        padding: 0 24px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+        margin-left: auto;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 48px;
+        padding: 60px 24px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .insights-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-inner,
+      .careers-inner,
+      .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .industries-list {
+        grid-template-columns: 1fr;
+      }
+
+      .industry-row {
+        border-right: none !important;
+      }
+
+      .industry-row:last-child {
+        border-bottom: none;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+      }
+
+      section {
+        padding: 60px 24px;
+      }
+
+      .about-band {
+        padding: 60px 24px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .about-values {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="mainNav">
+    <a class="nav-logo" href="#">SN associates<span>.</span></a>
+    <ul class="nav-links">
+      <li>
+        <a href="#">Who We Are</a>
+      </li>
+      <li>
+        <a href="#services">What We Do</a>
+      </li>
+      <li>
+        <a href="#industries">Service</a>
+      </li>
+      <li>
+        <a href="#location">Reviews</a>
+      </li>
+      <li>
+        <a href="#contact" class="nav-cta">Contact Us</a>
+      </li>
+    </ul>
+    <button class="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-accent"></div>
+    <div class="hero-experience">20+ Years of Experience</div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-eyebrow">Trusted Since 2006</div>
+        <h1>India's Trusted Accounting Partner Since 2006</h1>
+        <p class="hero-desc">Clarity in Every Number. Confidence in Every Decision.</p>
+        <p class="hero-desc">From tax planning to financial audits, we deliver precise, reliable accounting services
+          that give business leaders the clarity they need to move forward boldly.</p>
+        <div class="hero-actions">
+          <a href="#industries" class="btn-primary">Explore Our Services →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Audit & Assurance</span>
+      <span class="marquee-item">Strategy Consulting</span>
+      <span class="marquee-item">Risk Management</span>
+      <span class="marquee-item">Tax Advisory</span>
+      <span class="marquee-item">Technology & AI</span>
+      <span class="marquee-item">Legal Services</span>
+      <span class="marquee-item">Human Capital</span>
+      <span class="marquee-item">Sustainability</span>
+      <span class="marquee-item">Audit & Assurance</span>
+      <span class="marquee-item">Strategy Consulting</span>
+      <span class="marquee-item">Risk Management</span>
+      <span class="marquee-item">Tax Advisory</span>
+      <span class="marquee-item">Technology & AI</span>
+      <span class="marquee-item">Legal Services</span>
+      <span class="marquee-item">Human Capital</span>
+      <span class="marquee-item">Sustainability</span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="industries-header">
+        <div class="section-label fade-up">What We Do</div>
+        <h2 class="section-title fade-up">Trusted Accounting & Tax Consulting Partner for Modern Businesses</h2>
+        <p class="section-sub fade-up">SN ASSOCIATES provides reliable accounting, taxation, audit, and business
+          consulting services for individuals, startups, and growing enterprises across Kerala. With over 20 years of
+          professional experience, we help businesses stay compliant, financially organized, and strategically prepared
+          for growth.</p>
+      </div>
+      <div class="industries-list fade-up">
+        <a href="#" class="industry-row">
+          <div>
+            <span class="industry-name">Integrity</span>
+            <p class="industry-detail">We believe in honest guidance, transparent communication, and ethical financial
+              practices.</p>
+          </div>
+        </a>
+        <a href="#" class="industry-row">
+          <div>
+            <span class="industry-name">Professional Excellence</span>
+            <p class="industry-detail">Our team focuses on accuracy, compliance, and delivering high-quality
+              professional services.</p>
+          </div>
+        </a>
+        <a href="#" class="industry-row">
+          <div>
+            <span class="industry-name">Client Commitment</span>
+            <p class="industry-detail">We prioritize long-term client relationships through responsive support and
+              personalized consultation.</p>
+          </div>
+        </a>
+        <a href="#" class="industry-row">
+          <div>
+            <span class="industry-name">Business Growth</span>
+            <p class="industry-detail">We help businesses make informed financial decisions that support sustainable
+              growth.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries" id="industries">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <div class="section-label fade-up">Service</div>
+          <h2 class="section-title fade-up">Services built for<br>every challenge</h2>
+        </div>
+        <p class="section-sub fade-up">From audit to AI, we deliver integrated solutions that create value for your
+          organization.</p>
+      </div>
+      <div class="services-grid fade-up">
+        <div class="service-card">
+          <div class="service-icon">🧾</div>
+          <div class="service-name">Accounting Support</div>
+          <div class="service-desc">Reliable bookkeeping and accounting services to keep your records accurate.</div>
+          <ul>
+            <li>Bookkeeping & ledger management</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🪙</div>
+          <div class="service-name">Cryptocurrency Tax Planning</div>
+          <div class="service-desc">Specialised guidance for taxation and reporting of digital assets.</div>
+          <ul>
+            <li>Crypto tax strategy & compliance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧾</div>
+          <div class="service-name">Income Tax Return Preparation</div>
+          <div class="service-desc">Accurate preparation and filing of income tax returns for individuals and
+            businesses.</div>
+          <ul>
+            <li>Individual & corporate ITR filing</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🏢</div>
+          <div class="service-name">Incorporation & Restructuring Consultancy</div>
+          <div class="service-desc">Support for company formation, restructuring and compliance.</div>
+          <ul>
+            <li>Company/LLP formation & restructuring</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚀</div>
+          <div class="service-name">New Business Tax Consulting</div>
+          <div class="service-desc">Tax planning and compliance advisory tailored for startups and new ventures.</div>
+          <ul>
+            <li>Startup tax structuring</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💼</div>
+          <div class="service-name">Payroll Support</div>
+          <div class="service-desc">End-to-end payroll processing and compliance services.</div>
+          <ul>
+            <li>Payroll calculation & statutory compliance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📊</div>
+          <div class="service-name">Sales Tax Consulting</div>
+          <div class="service-desc">GST and indirect tax advisory to optimize compliance and liabilities.</div>
+          <ul>
+            <li>GST strategy & returns</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧠</div>
+          <div class="service-name">Tax Planning</div>
+          <div class="service-desc">Proactive tax planning to minimise liabilities and maximise incentives.</div>
+          <ul>
+            <li>Personal & corporate tax optimisation</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🔍</div>
+          <div class="service-name">Internal Auditing</div>
+          <div class="service-desc">Independent internal audits to strengthen controls and governance.</div>
+          <ul>
+            <li>Internal control reviews & audits</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🧾</div>
+          <div class="service-name">Company / LLP Incorporation</div>
+          <div class="service-desc">End-to-end company and LLP registration and post-incorporation support.</div>
+          <ul>
+            <li>Registration, compliance & filings</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">®️</div>
+          <div class="service-name">Trademark, Copyright & Patent Registration</div>
+          <div class="service-desc">Protect intellectual property with expert registration services.</div>
+          <ul>
+            <li>IP registration assistance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🌐</div>
+          <div class="service-name">Import & Export Registration</div>
+          <div class="service-desc">Support for trade registration, licensing and customs compliance.</div>
+          <ul>
+            <li>IEC & trade compliance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">✅</div>
+          <div class="service-name">ISO Registration</div>
+          <div class="service-desc">Guidance through ISO certification and process standardisation.</div>
+          <ul>
+            <li>ISO certification support</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">💡</div>
+          <div class="service-name">Business Consulting</div>
+          <div class="service-desc">Strategic advisory to improve operations and accelerate growth.</div>
+          <ul>
+            <li>Strategy, operations & performance</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">📈</div>
+          <div class="service-name">CFO Services</div>
+          <div class="service-desc">Fractional CFO and financial leadership for growing businesses.</div>
+          <ul>
+            <li>Financial planning & treasury support</li>
+          </ul>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">⚖️</div>
+          <div class="service-name">Legal Consulting</div>
+          <div class="service-desc">Legal advisory for contracts, compliance and corporate matters.</div>
+          <ul>
+            <li>Corporate & commercial legal support</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-label fade-up">Get In Touch</div>
+      <h2 class="section-title fade-up" style="margin-bottom: 48px;">Let's start a conversation</h2>
+      <div class="contact-inner">
+        <form class="contact-form fade-up" onsubmit="sendWhatsApp(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" id="contact-fname" placeholder="Arjun" required>
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" id="contact-lname" placeholder="Sharma" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="contact-email" placeholder="arjun@company.com" required>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" id="contact-company" placeholder="Your Organization">
+          </div>
+          <div class="form-group">
+            <label>Service of Interest</label>
+            <select id="contact-service">
+              <option>Select a service…</option>
+              <option>Accounting Support</option>
+              <option>Cryptocurrency Tax Planning</option>
+              <option>Income Tax Return Preparation</option>
+              <option>Incorporation & Restructuring Consultancy</option>
+              <option>New Business Tax Consulting</option>
+              <option>Payroll Support</option>
+              <option>Sales Tax Consulting</option>
+              <option>Tax Planning</option>
+              <option>Internal Auditing</option>
+              <option>Company / LLP Incorporation</option>
+              <option>Trademark, Copyright & Patent Registration</option>
+              <option>Import & Export Registration</option>
+              <option>ISO Registration</option>
+              <option>Business Consulting</option>
+              <option>CFO Services</option>
+              <option>Legal Consulting</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="contact-message" placeholder="Tell us about your challenge or question…" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="align-self: flex-start;">Send Message →</button>
+        </form>
+        <div class="contact-info fade-up">
+          <div class="contact-block">
+            <h3>Head Office</h3>
+            <p>SN & Associates<br>THOTTIYIL BUILDING, near RAILWAY STATION<br>Chembra, Tirur, Kerala 676101</p>
+          </div>
+          <div class="contact-block">
+            <h3>Phone</h3>
+            <p><a href="tel:+912266850000">+91 22 6685 0000</a></p>
+          </div>
+          <div class="contact-block">
+            <h3>Email</h3>
+            <p><a href="mailto:info@apexconsulting.in">info@apexconsulting.in</a></p>
+          </div>
+          <div class="contact-block">
+            <h3>Our Office</h3>
+            <p>Kerala, Malappuram, Tirur<br>
+              <strong>Address:</strong><br>
+              THOTTIYIL BUILDING, near RAILWAY STATION, Chembra, Tirur, Kerala 676101
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCAL PRESENCE -->
+  <section class="local-presence" id="location">
+    <div class="container">
+      <div class="services-header local-presence-header">
+        <div>
+          <div class="section-label fade-up">Local Presence</div>
+          <h2 class="section-title fade-up">SN & Associates in Tirur</h2>
+        </div>
+        <p class="section-sub fade-up">Publicly available business details and client feedback from our local tax
+          consulting office.</p>
+      </div>
+      <div class="local-presence-grid fade-up">
+        <div class="presence-card">
+          <div class="presence-badge">5.0 ★★★★★ <span style="font-weight:400;color:var(--gray-500);">(5 reviews)</span>
+          </div>
+          <h3 class="presence-title">SN & ASSOCIATES</h3>
+          <p class="presence-text">Tax consultant with 20+ years of experience, serving clients from Tirur with reliable
+            tax, audit, and financial services.</p>
+          <ul class="presence-list">
+            <li><strong>Address:</strong> THOTTIYIL BUILDING, near RAILWAY STATION, Chembra, Tirur, Kerala 676101</li>
+            <li><strong>Open status:</strong> Closed · Opens 9:30 am Tue</li>
+            <li><strong>Plus code:</strong> WW8C+QG Tirur, Kerala</li>
+          </ul>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <div class="review-item">
+            <p>"Clear communication, honest advice, and quick turnaround."</p>
+            <div class="review-author">KISHORE</div>
+            <div class="review-meta">5-star review · 8 months ago</div>
+          </div>
+          <div class="review-item">
+            <p>"I had a great experience with S.N ASSOCIATES for my income tax and GST filings."</p>
+            <div class="review-author">varsha bhaskar</div>
+            <div class="review-meta">5-star review · 8 months ago</div>
+          </div>
+          <div class="review-item">
+            <p>"Friendly and reasonable and very genuine service trustable."</p>
+            <div class="review-author">SREERAG</div>
+            <div class="review-meta">5-star review · 9 months ago</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#">SN associates<span style="color:white">.</span></a>
+        <p>Making an impact that matters — for our clients, our people, and society at large. Trusted by India's leading
+          organizations since 2006.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Audit & Assurance</a>
+        <a href="#">Consulting</a>
+        <a href="#">Risk & Regulatory</a>
+        <a href="#">Tax Advisory</a>
+        <a href="#">Technology & AI</a>
+        <a href="#">Legal</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">Who We Are</a>
+        <a href="#services">What We Do</a>
+        <a href="#industries">Service ▾</a>
+        <a href="#location">Reviews</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter / X</a>
+        <a href="#">YouTube</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SN Associates. All rights reserved.</span>
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Settings</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendWhatsApp(event) {
+      event.preventDefault();
+      const fname = document.getElementById('contact-fname').value;
+      const lname = document.getElementById('contact-lname').value;
+      const email = document.getElementById('contact-email').value;
+      const company = document.getElementById('contact-company').value;
+      const service = document.getElementById('contact-service').value;
+      const message = document.getElementById('contact-message').value;
+
+      let text = `*New Contact Inquiry*\n\n`;
+      text += `*Name:* ${fname} ${lname}\n`;
+      text += `*Email:* ${email}\n`;
+      if (company) text += `*Company:* ${company}\n`;
+      if (service && service !== 'Select a service…') text += `*Service:* ${service}\n`;
+      text += `*Message:* ${message}`;
+
+      const phoneNumber = "918943380677";
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Sticky nav shadow on scroll
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Scroll-triggered fade animations
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+
+    // Service card expand on click
+    document.querySelectorAll('.service-card').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('expanded');
+      });
+    });
+  </script>
+</body>
+
+</html>
